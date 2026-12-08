@@ -1,5 +1,5 @@
 
-def get_player_column(board):
+def player_move(board):
     while True:
         try:
             col = int(input("Choose a column (1-7): "))
@@ -10,11 +10,18 @@ def get_player_column(board):
 
             col -= 1
 
-            if board[0][col] != 0:
+            valid_moves = get_valid_moves(board)
+
+            if col not in valid_moves:
                 print("This column is full! Choose another column.")
                 continue
 
-            return col
+            drop_piece(board, col, 1)
+
+            print("Your move was successful!")
+            draw_board(board)
+
+            return True
 
         except ValueError:
             print("Please enter a valid number.")
