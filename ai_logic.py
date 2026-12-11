@@ -1,3 +1,11 @@
+from board import create_board
+from display_board import draw_board
+from player_move import get_valid_moves
+from computer_move import computer_move
+from check_winner import check_winner
+
+
+
 ROWS = 6
 COLS = 7
 
@@ -5,6 +13,7 @@ COMPUTER = 1
 PLAYER = 2
 
 WIN_SCORE = 100000
+
 
 
 def evaluate_window(window):
@@ -103,7 +112,7 @@ def evaluate_board(board):
 def minimax(board, depth, alpha, beta, is_max):
 
     # Check terminal states
-    winner = get_winner(board)
+    winner = check_winner(board)
 
     if winner == COMPUTER:
         return WIN_SCORE + depth
@@ -126,7 +135,7 @@ def minimax(board, depth, alpha, beta, is_max):
 
         for col in valid_moves:
 
-            new_board = make_move(
+            new_board = computer_move(
                 board, col, COMPUTER
             )
 
@@ -153,7 +162,7 @@ def minimax(board, depth, alpha, beta, is_max):
 
         for col in valid_moves:
 
-            new_board = make_move(
+            new_board = computer_move(
                 board, col, PLAYER
             )
 
@@ -185,7 +194,7 @@ def get_best_move(board, depth):
 
     for col in get_valid_moves(board):
 
-        new_board = make_move(
+        new_board = computer_move(
             board, col, COMPUTER
         )
 
